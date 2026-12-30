@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Guide, Step, Submission, Workspace } from './types';
 import { analyse, defaultModels, mapSheets, MODELS, PROMPT_VERSION, readDocument, writeDraft } from './agents';
 import { deskFor } from './guide';
-import { assemble } from './assemble';
+import { applicationFirst, assemble } from './assemble';
 import { record } from './audit';
 import { parseEmail, parseFile, type Parsed } from './parse';
 import { readUpload } from './store';
@@ -27,7 +27,7 @@ export async function prepare(ws: Pick<Workspace, 'submissions' | 'guides'>, s: 
   const parsed: Parsed[] = [parseEmail(s.body), ...(await Promise.all(s.files.map(async (f) => parseFile(f.name, await loadFile(f)))))];
   const again = async <T>(f: () => Promise<T>) => { try { return await f(); } catch { return f(); } };
   s.reads = await Promise.all(parsed.map((p) => again(() => (p.kind === 'sheet' ? mapSheets(p, models, log) : readDocument(p, models, log)))));
-  const name = s.reads.flatMap((r) => r.fields).find((f) => f.key === 'insuredName' && f.cell.ok)?.cell.v;
+  const name = applicationFirst(s.reads).flatMap((r) => r.fields).find((f) => f.key === 'insuredName' && f.cell.ok)?.cell.v;
   if (name) s.insured = String(name);
   record(s, 'Agents', 'read', `Read ${parsed.length} documents`, { documents: parsed.map((p) => p.name), model: MODELS.reader, prompts: PROMPT_VERSION });
   await assess(ws, s, onStep, models, parsed);

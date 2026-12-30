@@ -64,7 +64,7 @@ test('missing information, open points and authority each stop a quote', async (
   assert.throws(() => actions.decide(w, me('robert'), { id: b.id, outcome: 'quote', reason: 'Looks fine to me overall.' }), /Settle first/);
   const p = b.case!.points.find((x) => x.id.startsWith('value:'))!; assert.match(p.detail, /last 2 locations/);
   actions.clear(w, me('priya'), { id: b.id, point: p.id, option: 0, note: 'Broker confirmed the two new hotels.' });
-  assert.throws(() => actions.decide(w, me('elena'), { id: b.id, outcome: 'quote', reason: 'Looks fine to me overall.' }), /Chief Underwriting Officer/);
+  assert.throws(() => actions.decide(w, me('elena'), { id: b.id, outcome: 'quote', reason: 'Looks fine to me overall.' }), /needs the Chief Underwriting Officer/);
   actions.decide(w, me('robert'), { id: b.id, outcome: 'quote', reason: 'Good portfolio, fully sprinklered.' }); assert.equal(b.status, 'decided');
 });
 test('a broker reply fills the gap and the recommendation is refreshed', async () => {

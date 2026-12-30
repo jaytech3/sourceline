@@ -59,7 +59,7 @@ export const actions: Record<string, (ws: Workspace, me: Me, b: Record<string, u
       need(!c.missing.length, `Still missing: ${c.missing.map((m) => m.label.toLowerCase()).join(', ')}.`);
       need(!openPoints(c).length, `Settle first: ${openPoints(c).map((p) => p.title.toLowerCase()).join('; ')}.`);
       need(!a.stale, 'The details changed after the recommendation. Update it first.');
-      need(RANK[me.role] >= RANK[c.level], `This needs a ${LEVEL_NAME[c.level]}. Refer it instead.`);
+      need(RANK[me.role] >= RANK[c.level], `This needs the ${LEVEL_NAME[c.level]}. Refer it instead.`);
     }
     if (outcome === 'refer') { referTo = b.referTo as Level; need(referTo in RANK && RANK[referTo] > RANK[me.role], 'Refer to someone with higher authority.'); }
     const g = ws.guides.find((x) => x.version === s.guideVersion);

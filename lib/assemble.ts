@@ -6,6 +6,7 @@ const LABEL: Record<FieldKey, string> = { insuredName: 'Insured', businessDescri
 const ORDER: FieldKey[] = ['insuredName', 'businessDescription', 'effectiveDate', 'annualRevenue', 'yearsInBusiness', 'currentCarrier', 'glLimit', 'mailingAddress', 'ammonia', 'cancelled'];
 const REQUIRED: FieldKey[] = ['insuredName', 'businessDescription', 'effectiveDate'];
 const COMPARED: FieldKey[] = ['effectiveDate', 'annualRevenue'];
+export const applicationFirst = (reads: DocRead[]) => [...reads].sort((a, b) => Number(b.type === 'application') - Number(a.type === 'application'));
 export const locId = (l: Location) => squash(l.address?.v ?? '') || squash(l.city?.v ?? '');
 
 /** Puts what the agents read together, in plain code. Runs again whenever a person corrects something. */
@@ -23,7 +24,8 @@ export function assemble(reads: DocRead[], sub: Pick<Submission, 'overrides' | '
   }
   for (const l of locations) for (const k of ['yearBuilt', 'construction', 'sprinklered', 'state', 'building', 'contents', 'businessIncome'] as LocKey[]) { const o = by(`loc:${locId(l)}:${k}`); if (o) l[k] = personCell(o); }
 
-  const hits = reads.flatMap((r) => r.fields);
+  // The signed application is the best source, so its wording wins over an email or a letter.
+  const hits = applicationFirst(reads).flatMap((r) => r.fields);
   const facts: Fact[] = ORDER.map((key) => {
     const o = by(`fact:${key}`), all = hits.filter((h) => h.key === key && h.cell.v != null).map((h) => h.cell), good = all.filter((c) => c.ok);
     if (o) return { key, label: LABEL[key], cell: personCell(o), others: all, status: 'person' };
