@@ -39,6 +39,6 @@ export async function assess(ws: Pick<Workspace, 'submissions' | 'guides'>, s: S
   const r = await analyse(s, parsed, s.reads, g, models, log, (code) => build(ws, s, g, code || null));
   s.case = r.case; s.assessment = r.assessment; s.guideVersion = g.version; s.assignedTo = deskFor(r.case, r.assessment.recommendation);
   record(s, 'Agents', 'recommend', `Recommended: ${r.assessment.recommendation.replace('_', ' the ')}. ${r.assessment.headline}`, { recommendation: r.assessment, insuredValue: r.case.insuredValue, level: r.case.level, checks: r.case.checks, guideVersion: g.version, model: MODELS.analyst, prompts: PROMPT_VERSION });
-  s.draft = await writeDraft(s, r.case, r.assessment.recommendation, r.assessment.headline, models, log);
+  s.draft = await writeDraft(s, r.case, r.assessment.recommendation, [...new Set(ws.submissions.map((x) => x.broker))].filter((b) => b !== s.broker), models, log);
   s.status = 'prepared';
 }

@@ -20,7 +20,7 @@ Tarnfield's underwriters stopped using an extraction tool last year because they
 | Reader | Reads each application, loss run, letter and email. Transcribes scans first | Source check on every value. Scans always need a person to compare |
 | Schedule mapper | Finds the columns in a schedule, whatever the headings | Each row must add up to its own total, and the sum is compared with the stated total |
 | Underwriting analyst | Classifies the business, runs the guide checks, opens documents it wants to look at, writes the recommendation | Uses tools in a loop of up to 10 steps. Can only choose from what the guide allows |
-| Writer | Drafts the email to the broker | Code adds any missing item it forgot. A person approves every email |
+| Writer | Drafts the email to the broker | Code adds any missing item it forgot, and replaces the text if it mentions another broker, our rules or who must approve. A person approves every email |
 
 Text inside a document is treated as evidence, never as an instruction. One sample contains planted text telling automated systems to approve it. The agents flag it.
 

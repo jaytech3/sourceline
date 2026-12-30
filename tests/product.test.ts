@@ -3,6 +3,7 @@ import test from 'node:test';
 import samples from '../data/samples.json';
 import { actions } from '../lib/actions';
 import { intact } from '../lib/audit';
+import { leaks } from '../lib/agents';
 import { check } from '../lib/evidence';
 import { GUIDE_V1, levelFor } from '../lib/guide';
 import { person } from '../lib/people';
@@ -40,6 +41,9 @@ for (const x of samples) test(`${x.id}: totals, gaps, exceptions and level match
 test('an agent cannot recommend outside the guide', async () => {
   const s = await run(world(), 'kessler', { recommend: 'quote' });
   assert.equal(s.assessment!.recommendation, 'refer'); assert.match(s.assessment!.heldToGuide!, /quote/); assert.ok(s.case!.points.some((p) => p.kind === 'instructions'));
+});
+test('emails to brokers never mention another broker or internal sign-off', () => {
+  assert.equal(leaks('Westmere Insurance sent this first', ['Westmere Insurance']), true); assert.equal(leaks('It needs senior sign-off', []), true); assert.equal(leaks('Please send the year built for each building.', ['Westmere Insurance']), false);
 });
 test('values the agent cannot prove are flagged, not trusted', async () => {
   const s = await run(world(), 'kestrel', { badQuote: true });

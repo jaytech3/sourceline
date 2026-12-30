@@ -1,4 +1,4 @@
-import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
+import { BlobPreconditionFailedError, get, head, put } from '@vercel/blob';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
@@ -27,12 +27,14 @@ export function newWorkspace(id: string = randomUUID()): Workspace {
   });
   return { id, createdAt: new Date(now).toISOString(), runs: 0, submissions, guides: [GUIDE_V1], changes: [], policy: [] };
 }
-async function read(id: string): Promise<{ ws: Workspace; etag?: string } | null> {
+async function read(id: string, toChange = false): Promise<{ ws: Workspace; etag?: string } | null> {
   if (!/^[0-9a-f-]{36}$/.test(id)) return null;
   if (!onBlob()) { try { return { ws: JSON.parse(await readFile(path.join(dir, `${id}.json`), 'utf8')) }; } catch { return null; } }
+  // The version is read before the content. If a save lands in between, ours is refused and we start again.
+  const etag = toChange ? await head(key(id)).then((h) => h.etag, () => undefined) : undefined;
   const r = await get(key(id), { access: 'private', useCache: false });
   if (!r || r.statusCode !== 200) return null;
-  return { ws: JSON.parse(await new Response(r.stream).text()), etag: r.blob.etag };
+  return { ws: JSON.parse(await new Response(r.stream).text()), etag };
 }
 async function write(ws: Workspace, etag?: string) {
   if (!onBlob()) { await mkdir(dir, { recursive: true }); await writeFile(path.join(dir, `${ws.id}.json`), JSON.stringify(ws)); return; }
@@ -43,7 +45,7 @@ export async function create() { const ws = newWorkspace(); await write(ws); ret
 /** Load, change, save. If someone else saved in between, load again and repeat, so nothing is lost. */
 export async function change<T>(id: string, f: (ws: Workspace) => T | Promise<T>): Promise<{ ws: Workspace; result: T }> {
   for (let i = 0; ; i++) {
-    const r = await read(id); if (!r) throw new Error('This session has ended. Please choose a role again.');
+    const r = await read(id, true); if (!r) throw new Error('This session has ended. Please choose a role again.');
     const result = await f(r.ws);
     try { await write(r.ws, r.etag); return { ws: r.ws, result }; } catch (e) { if (!(e instanceof BlobPreconditionFailedError) || i >= 4) throw e; await new Promise((ok) => setTimeout(ok, 80 * 2 ** i)); }
   }
