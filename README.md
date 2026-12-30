@@ -62,11 +62,9 @@ Ours, because the client asked us to propose them:
 
 Needs Node 22 or later.
 
-```
-npm install
-echo "ANTHROPIC_API_KEY=..." > .env.local
-npm run dev
-```
+1. `npm install`
+2. Create a file called `.env.local` in this folder with one line: `ANTHROPIC_API_KEY=your-key`
+3. `npm run dev`, then open http://localhost:3000
 
 Without a key the app runs but the agents do not. Set `READER_MODEL` or `ANALYST_MODEL` to change models. To prepare and score the samples locally, run `npx tsx --env-file=.env.local scripts/bake.ts`. `npm run samples` rebuilds the sample files and needs Python with reportlab, openpyxl and Pillow, and poppler.
 
