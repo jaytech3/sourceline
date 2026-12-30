@@ -23,7 +23,8 @@ async function timed<T extends { usage: { inputTokens?: number; outputTokens?: n
 
 /* ---------- 1. Reader: applications, loss runs, letters and emails ---------- */
 const NUMERIC: FieldKey[] = ['annualRevenue', 'yearsInBusiness', 'statedTotal'];
-const s = z.string().nullable();
+// Empty text means "not printed". Claude limits how many optional fields one answer format may have, so these are plain strings.
+const s = z.string();
 const ReadSchema = z.object({
   documentType: z.enum(['application', 'schedule of values', 'loss run', 'covering note', 'email', 'inspection report', 'other']),
   fields: z.array(z.object({
@@ -44,9 +45,9 @@ Rules:
 - statedTotal is the total insured value for the whole submission as the broker states it, not one location's total.
 - ammonia: "Yes" or "No", from the answer about ammonia refrigeration. cancelled: "Yes" or "No", from the answer about cancellation or non-renewal.
 - effectiveDate only when a full date with a year is printed.
-- locations: insured buildings with values or building details. A mailing address alone is not a location. state is the two-letter code. A field that is not printed is null.
+- locations: insured buildings with values or building details. A mailing address alone is not a location. state is the two-letter code. A field that is not printed is an empty string.
 - claims: only from a loss run or claims history table, one per row. Never from an email or letter. incurred is the total incurred.
-- lossPeriod: the experience period printed on a loss run. noLossesQuote: the exact words if it says there were no losses.`;
+- lossPeriod: the experience period printed on a loss run. noLossesQuote: the exact words if it says there were no losses, otherwise an empty string. instructionsFound: an empty string when there are none.`;
 
 async function transcribe(p: Parsed, m: Models, log: Log): Promise<string[]> {
   const r = await timed(log, 'Reader', m.reader, () => `Transcribed the scan ${p.name}`, () => generateText({
@@ -69,7 +70,7 @@ export async function readDocument(p: Parsed, m: Models, log: Log): Promise<DocR
     fields: o.fields.map((f) => ({ key: f.key, cell: cell(NUMERIC.includes(f.key) ? 'number' : f.key === 'effectiveDate' ? 'date' : 'text', f.value, f.page, f.key, f.quote) })),
     locations: o.locations.map((l) => {
       const out: Location = {};
-      for (const [k, v] of Object.entries(l)) if (k !== 'page' && v != null) out[k as LocKey] = cell(NUM_COLS.includes(k as LocKey) ? 'number' : 'text', v as string, l.page, `${l.address ?? 'location'} ${k}`);
+      for (const [k, v] of Object.entries(l)) if (k !== 'page' && v) out[k as LocKey] = cell(NUM_COLS.includes(k as LocKey) ? 'number' : 'text', v as string, l.page, `${l.address || 'location'} ${k}`);
       return out;
     }),
     claims: o.claims.map((c): Claim => ({ date: cell('date', c.date, c.page, 'claim date'), location: cell('text', c.location, c.page, 'claim location'), cause: cell('text', c.cause, c.page, 'claim'), status: cell('text', c.status, c.page, 'claim status'), incurred: cell('number', c.incurred, c.page, 'claim incurred') })),
@@ -80,9 +81,9 @@ export async function readDocument(p: Parsed, m: Models, log: Log): Promise<DocR
 
 /* ---------- 2. Schedule mapper: spreadsheets ---------- */
 const NUM_COLS: LocKey[] = ['yearBuilt', 'sqft', 'building', 'contents', 'businessIncome', 'total'];
-const col = z.string().nullable().describe('Column letter, or null when the sheet has no such column');
+const col = z.string().describe('Column letter, or an empty string when the sheet has no such column');
 const MapSchema = z.object({
-  kind: z.enum(['locations', 'claims', 'other']), headerRow: z.number(), firstRow: z.number(), totalRow: z.number().nullable().describe('Row holding the grand total, if there is one'),
+  kind: z.enum(['locations', 'claims', 'other']), headerRow: z.number(), firstRow: z.number(), totalRow: z.number().describe('Row holding the grand total, or 0 when there is none'),
   columns: z.object({ address: col, city: col, state: col, occupancy: col, construction: col, yearBuilt: col, sqft: col, sprinklered: col, building: col, contents: col, businessIncome: col, total: col }),
   instructionsFound: s,
 });
@@ -98,16 +99,16 @@ export async function mapSheets(p: Parsed, m: Models, log: Log): Promise<DocRead
     }));
     if (o.instructionsFound) read.instructions = o.instructionsFound;
     if (o.kind !== 'locations') continue;
-    const at = (row: number, c: string | null) => (c && /^[A-Z]{1,2}$/i.test(c) ? sh.rows[row - 1]?.[colIndex(c)] ?? null : null);
+    const at = (row: number, c: string) => (c && /^[A-Z]{1,2}$/i.test(c) ? sh.rows[row - 1]?.[colIndex(c)] ?? null : null);
     const src = (row: number, c: string) => ({ doc: p.name, sheet: sh.name, cell: `${c.toUpperCase()}${row}` });
     for (let row = Math.max(o.firstRow, o.headerRow + 1); row <= n; row++) {
       if (row === o.totalRow || sh.rows[row - 1].some((c) => typeof c === 'string' && /^\s*(grand\s+)?total/i.test(c))) continue;
       if (at(row, o.columns.address) == null && at(row, o.columns.city) == null) continue;
       const l: Location = {};
-      for (const [k, c] of Object.entries(o.columns) as [LocKey, string | null][]) {
+      for (const [k, c] of Object.entries(o.columns) as [LocKey, string][]) {
         const raw = at(row, c); if (raw == null || raw === '') continue;
         const v = NUM_COLS.includes(k) ? toNumber(raw) : String(raw).trim();
-        l[k] = { v, raw: String(raw), ok: v !== null, src: src(row, c!) };
+        l[k] = { v, raw: String(raw), ok: v !== null, src: src(row, c) };
         if (v === null) read.rejected.push(`${c}${row}: ${raw}`);
       }
       // A row whose parts do not add up to its own total usually means a wrong column, so it goes to a person.

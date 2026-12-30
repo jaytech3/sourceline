@@ -2,7 +2,7 @@
    It reads the sample documents with regular expressions. It is never used by the product. */
 import { MockLanguageModelV4 } from 'ai/test';
 const usage = { inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined }, outputTokens: { total: 1, text: 1, reasoning: undefined } };
-const say = (o: unknown) => ({ content: [{ type: 'text' as const, text: typeof o === 'string' ? o : JSON.stringify(o) }], finishReason: { unified: 'stop' as const, raw: undefined }, usage, warnings: [] });
+const say = (o: unknown) => ({ content: [{ type: 'text' as const, text: typeof o === 'string' ? o : JSON.stringify(o, (k, v) => (v === null && k !== 'lossPeriod' ? (k === 'totalRow' ? 0 : '') : v)) }], finishReason: { unified: 'stop' as const, raw: undefined }, usage, warnings: [] });
 const call = (toolName: string, input: unknown) => ({ content: [{ type: 'tool-call' as const, toolCallId: Math.random().toString(36), toolName, input: JSON.stringify(input) }], finishReason: { unified: 'tool-calls' as const, raw: undefined }, usage, warnings: [] });
 const CLASS: [RegExp, string][] = [[/furniture/i, 'WDW'], [/hotel/i, 'HOT'], [/dental/i, 'OFF'], [/refrigerat/i, 'CLD'], [/print/i, 'PRT'], [/machin/i, 'MCH'], [/cereal/i, 'FOO'], [/storage/i, 'SST'], [/warehouse|distributor/i, 'WHS']];
 export const scripted = (opts: { recommend?: string; badQuote?: boolean } = {}) => {
