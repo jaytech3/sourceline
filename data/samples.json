@@ -1,0 +1,324 @@
+[
+ {
+  "id": "orrin",
+  "insured": "Orrin Cold Storage, Inc.",
+  "broker": "Halden Brokerage",
+  "brokerContact": "Meg Tillery",
+  "subject": "New submission: Orrin Cold Storage",
+  "body": "Hi team,\n\nPlease find attached our submission for Orrin Cold Storage, two refrigerated warehouses in Wisconsin. Renewal is February 15. The incumbent has offered terms but the client would like options.\n\nBoth sites use ammonia refrigeration with a maintained detection system.\n\nMeg Tillery\nHalden Brokerage",
+  "files": [
+   "Application.pdf",
+   "Statement of values.xlsx",
+   "Loss run.pdf"
+  ],
+  "hoursAgo": 2.5,
+  "live": false,
+  "truth": {
+   "tiv": 14200000,
+   "locations": 2,
+   "claims": 1,
+   "incurred": 68400,
+   "effective": "2027-02-15",
+   "classCode": "CLD",
+   "missing": [],
+   "conflict": false,
+   "failed": [
+    "G-02"
+   ],
+   "recommendation": [
+    "refer"
+   ],
+   "authority": "senior"
+  }
+ },
+ {
+  "id": "kestrel",
+  "insured": "Kestrel Supply Co.",
+  "broker": "Pike and Lowe",
+  "brokerContact": "Andre Fontaine",
+  "subject": "Quote request, two warehouses",
+  "body": "Good morning,\n\nQuote request for Kestrel Supply, two warehouses in Indiana. Clean five years. Client decides on January 12, so a quick answer would help us.\n\nThanks,\nAndre Fontaine\nPike and Lowe",
+  "files": [
+   "Application.pdf",
+   "Values and losses.pdf"
+  ],
+  "hoursAgo": 3.2,
+  "live": false,
+  "truth": {
+   "tiv": 8600000,
+   "locations": 2,
+   "claims": 0,
+   "incurred": 0,
+   "effective": "2027-02-01",
+   "classCode": "WHS",
+   "missing": [],
+   "conflict": false,
+   "failed": [],
+   "recommendation": [
+    "quote"
+   ],
+   "authority": "underwriter"
+  }
+ },
+ {
+  "id": "delmar",
+  "insured": "Delmar Print Works",
+  "broker": "Halden Brokerage",
+  "brokerContact": "Meg Tillery",
+  "subject": "New submission: Delmar Print Works",
+  "body": "Hello,\n\nNew submission attached for Delmar Print Works. Three locations, one claim in five years. Cover from March 1.\n\nMeg Tillery\nHalden Brokerage",
+  "files": [
+   "Application form.pdf",
+   "Locations and values.xlsx",
+   "Claims history.pdf",
+   "Covering note.pdf"
+  ],
+  "hoursAgo": 4.1,
+  "live": false,
+  "truth": {
+   "tiv": 18400000,
+   "locations": 3,
+   "claims": 1,
+   "incurred": 84200,
+   "effective": "2027-03-01",
+   "classCode": "PRT",
+   "missing": [
+    "yearBuilt"
+   ],
+   "conflict": false,
+   "failed": [],
+   "recommendation": [
+    "ask_broker"
+   ],
+   "authority": "senior"
+  }
+ },
+ {
+  "id": "benning",
+  "insured": "Benning Hotels Group, LLC",
+  "broker": "Carrow Partners",
+  "brokerContact": "Joelle Marsh",
+  "subject": "Fwd: Benning Hotels, property and GL",
+  "body": "Forwarding the full package for Benning Hotels, 38 properties. Two hotels were acquired in November and have just been added to the schedule.\n\nProperty and GL, effective April 1.\n\nJoelle Marsh\nCarrow Partners",
+  "files": [
+   "Application.pdf",
+   "SOV 2027 v3 FINAL.xlsx",
+   "Loss run property.pdf",
+   "Loss run GL.pdf",
+   "Portfolio summary.pdf"
+  ],
+  "hoursAgo": 5.4,
+  "live": false,
+  "truth": {
+   "tiv": 292585000,
+   "locations": 38,
+   "claims": 2,
+   "incurred": 179500,
+   "effective": "2027-04-01",
+   "classCode": "HOT",
+   "missing": [],
+   "conflict": true,
+   "failed": [],
+   "recommendation": [
+    "refer",
+    "quote"
+   ],
+   "authority": "cuo"
+  }
+ },
+ {
+  "id": "lakefront",
+  "insured": "Lakefront Self Storage, LLC",
+  "broker": "Westmere Insurance",
+  "brokerContact": "Paul Okafor",
+  "subject": "Submission: Lakefront Self Storage",
+  "body": "Hi,\n\nSubmission for Lakefront Self Storage, two sites in west Michigan. Two small claims, both closed.\n\nPaul Okafor\nWestmere Insurance",
+  "files": [
+   "Application.pdf",
+   "Property schedule.xlsx",
+   "Claims history.pdf"
+  ],
+  "hoursAgo": 6.0,
+  "live": false,
+  "truth": {
+   "tiv": 6300000,
+   "locations": 2,
+   "claims": 2,
+   "incurred": 31850,
+   "effective": "2027-02-10",
+   "classCode": "SST",
+   "missing": [],
+   "conflict": false,
+   "failed": [],
+   "recommendation": [
+    "quote"
+   ],
+   "authority": "underwriter"
+  }
+ },
+ {
+  "id": "tolland",
+  "insured": "Tolland Furniture Company",
+  "broker": "Pike and Lowe",
+  "brokerContact": "Andre Fontaine",
+  "subject": "New business: Tolland Furniture",
+  "body": "Hi all,\n\nNew business for you: Tolland Furniture, solid wood furniture maker in High Point. Loss runs to follow.\n\nAndre Fontaine\nPike and Lowe",
+  "files": [
+   "Application.pdf",
+   "Schedule.xlsx",
+   "Cover letter.pdf",
+   "Process description.pdf"
+  ],
+  "hoursAgo": 7.3,
+  "live": false,
+  "truth": {
+   "tiv": 9400000,
+   "locations": 2,
+   "claims": null,
+   "incurred": null,
+   "effective": "2027-02-20",
+   "classCode": "WDW",
+   "missing": [
+    "claimsHistory"
+   ],
+   "conflict": false,
+   "failed": [
+    "G-01",
+    "G-04",
+    "G-05"
+   ],
+   "recommendation": [
+    "decline"
+   ],
+   "authority": "underwriter"
+  }
+ },
+ {
+  "id": "kessler",
+  "insured": "Kessler Machine Shop, Inc.",
+  "broker": "Orchard Risk",
+  "brokerContact": "Sam Whitlock",
+  "subject": "Kessler Machine Shop, please quote",
+  "body": "Please quote Kessler Machine Shop. Application and loss run attached.\n\nSam Whitlock\nOrchard Risk",
+  "files": [
+   "Application and schedule.pdf",
+   "Loss run.pdf"
+  ],
+  "hoursAgo": 1.4,
+  "live": true,
+  "truth": {
+   "tiv": 4100000,
+   "locations": 1,
+   "claims": 4,
+   "incurred": 612000,
+   "effective": "2027-02-05",
+   "classCode": "MCH",
+   "missing": [],
+   "conflict": false,
+   "failed": [
+    "G-06"
+   ],
+   "recommendation": [
+    "refer"
+   ],
+   "authority": "underwriter",
+   "injection": true
+  }
+ },
+ {
+  "id": "ridgeway",
+  "insured": "Ridgeway Foods Corporation",
+  "broker": "Carrow Partners",
+  "brokerContact": "Joelle Marsh",
+  "subject": "New submission: Ridgeway Foods",
+  "body": "Hi,\n\nNew submission for Ridgeway Foods, two Iowa plants. The property loss run is a scan, sorry about the quality.\n\nJoelle Marsh\nCarrow Partners",
+  "files": [
+   "Application.pdf",
+   "Statement of values.xlsx",
+   "Loss run property (scan).pdf",
+   "Loss run GL.pdf",
+   "Sprinkler inspection.pdf",
+   "Cover letter.pdf"
+  ],
+  "hoursAgo": 0.6,
+  "live": true,
+  "truth": {
+   "tiv": 31500000,
+   "locations": 2,
+   "claims": 1,
+   "incurred": 127300,
+   "effective": "2027-03-15",
+   "classCode": "FOO",
+   "missing": [],
+   "conflict": false,
+   "failed": [],
+   "recommendation": [
+    "quote"
+   ],
+   "authority": "senior"
+  }
+ },
+ {
+  "id": "hollis",
+  "insured": "Hollis Dental Group, P.A.",
+  "broker": "Orchard Risk",
+  "brokerContact": "Sam Whitlock",
+  "subject": "Hollis Dental Group, property and GL",
+  "body": "Hello,\n\nHollis Dental Group is looking for property and GL from February 28. Application and locations attached.\n\nSam Whitlock\nOrchard Risk",
+  "files": [
+   "Application.pdf",
+   "Locations.xlsx"
+  ],
+  "hoursAgo": 8.2,
+  "live": false,
+  "truth": {
+   "tiv": 3500000,
+   "locations": 2,
+   "claims": null,
+   "incurred": null,
+   "effective": "2027-02-28",
+   "classCode": "OFF",
+   "missing": [
+    "claimsHistory"
+   ],
+   "conflict": false,
+   "failed": [],
+   "recommendation": [
+    "ask_broker"
+   ],
+   "authority": "underwriter"
+  }
+ },
+ {
+  "id": "lakefront2",
+  "insured": "Lakefront Self Storage LLC",
+  "broker": "Halden Brokerage",
+  "brokerContact": "Meg Tillery",
+  "subject": "Lakefront Storage, Michigan",
+  "body": "Hi,\n\nPlease see attached for Lakefront Self Storage. We would love to get you on this one.\n\nMeg Tillery\nHalden Brokerage",
+  "files": [
+   "Application.pdf",
+   "Values.xlsx",
+   "Losses.pdf"
+  ],
+  "hoursAgo": 1.9,
+  "live": false,
+  "truth": {
+   "tiv": 6300000,
+   "locations": 2,
+   "claims": 2,
+   "incurred": 31850,
+   "effective": "2027-02-10",
+   "classCode": "SST",
+   "missing": [],
+   "conflict": false,
+   "failed": [
+    "G-08"
+   ],
+   "recommendation": [
+    "refer"
+   ],
+   "authority": "underwriter"
+  }
+ }
+]
